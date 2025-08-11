@@ -1,0 +1,27 @@
+{% extends 'partials/Nav-pannel.html' %}
+
+{% block body %}
+
+    <div class="container-fluid pt-4 px-4">
+        <a href="{% url 'dashboard' %}" class="btn btn-info"><i class="fa-solid fa-arrow-left"></i></a>
+    </div>
+
+            <div class="container-fluid pt-4 px-4 ">
+            {% if user.is_authenticated %}
+                        <div class="row g-4 ">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <a href="{% url 'ChangePasswords' %}" class='btn btn-info' >Change Passwords</a>
+                            </div>
+                                <h6 class="mb-0">UserName: {{user.username | upper}}</h6>
+                                <h6 class="mb-0 b">UserEmail: {{user.email}} </h6>
+                                <h6 class="mb-0">UserPermissions: Admin </h6>
+
+                        </div>
+                    </div>
+                </div>
+                {% endif %}
+            </div>
+
+{% endblock body %}

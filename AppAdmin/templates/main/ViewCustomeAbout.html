@@ -1,0 +1,60 @@
+{% extends 'partials/Nav-pannel.html' %}
+
+{% block body %}
+
+
+    <div class="container-fluid pt-4 px-4">
+        <div class="row g-4">   
+            <div class="col-sm-12 col-xl-12">
+                <div class="bg-light rounded h-auto p-4">
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h6 class="mb-4">About Page</h6>
+                        </div>
+                        <div class="col-md-6">
+                            
+                            {% if messages %}
+                                
+                                {% for message in messages %}
+                                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                                    <strong><i class="fa-solid fa-check" style="color: #089306;"></i></strong> {{message}}
+                                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                </div>
+                                {% endfor %}
+                            {% endif %}
+                        </div>
+                    </div>
+                    
+                       
+                       {% if getAbout %}
+                       
+                       {% for get_About in getAbout %}
+                       <div class="row">
+                           <div class=" col-sm-6 form-floating mb-3">
+                               <label for="floatingTextarea2">{{get_About.Descriptions}}</label>
+                            </div><br><br>
+                            <div class=" col-sm-6 mb-3 py-5">
+                                <img src=" {{get_About.Images.url}} " class="img-fluid"  width="300px" height="300px" alt="Image not Found">
+                            </div><br>
+                            <div class="col-md-12 py-5">
+                                <a href="{% url 'deleteAbout' get_About.id %}" class="btn btn-danger" > <i class="fa fa-solid fa-trash"></i> Delete</a>
+                                <a href="{% url 'updateAbout' get_About.id %}" class="btn btn-outline-dark" > <i class="fa fa-solid fa-pencil"></i>  Edit</a>
+                            </div>
+                       </div>
+                       
+                        {% endfor %}
+                        {% else %}
+                        <h5>Please Write about your Company So that your Customer can get More information about your Company.</h5><br>
+                        <a href="{% url 'customeAbout' %}" class="btn btn-info" >Write Now</a>
+                        {% endif %}
+                </div>
+            </div>
+            
+            
+        </div>
+    </div>
+            <!-- Form End -->
+
+
+
+{% endblock body %}

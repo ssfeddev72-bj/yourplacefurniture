@@ -1,0 +1,70 @@
+{% extends 'partials/Nav-pannel.html' %}
+
+{% block body %}
+
+   <div class="container-fluid pt-4 px-4">
+    <a href="{% url 'productPages' %}" class="btn btn-info"><i class="fa-solid fa-arrow-left"></i></a>
+</div>
+
+<div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-auto p-4">
+                            <h6 class="mb-4">Add New Product</h6>
+
+                            <form action="{% url 'addNewproduct' %}" method="POST"  enctype="multipart/form-data" >
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Product Name:</label>
+                                    <input type="text" class="form-control" name='productName' placeholder="Product names" value="" id="exampleInputEmail1" aria-describedby="categoryHelp">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Slug:</label>
+                                    <input type="text" class="form-control" value="" name='slug' placeholder="Slugs" min="1" id="exampleInputSlug">
+                                    {% if messages %}
+                                    {% for message in messages %}
+                                    <p style="color: red;" > {{message}} </p>
+                                    {% endfor %}
+                                    {% endif %}
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Selling Price:</label>
+                                    <input type="text" class="form-control" value="" name='selling-price' placeholder="Selling Prices" min="1" id="exampleInputSlug">
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">No. Stock:</label>
+                                    <input type="number" class="form-control" value="" name='stockcount' placeholder="Selling Prices" min="1" id="exampleInputSlug">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Description:</label>
+                                    <textarea class="form-control" placeholder="Description..." name="description" style="height: 150px"></textarea>
+                                </div>
+
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Category:</label>
+                                    <select class="form-select" name="SelectedCategorys" aria-label="Default select example">
+                                        <option selected> Select Category </option>
+                                        {% if showCat %}
+                                            {% for showcat in showCat %}
+                                                <option value="{{showcat.category_title}}"> {{showcat.category_title}} </option>
+                                            {% endfor %}
+                                        {% endif %}
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Images:</label>
+                                    <input type="file" class="form-control" value="" name='images' placeholder="Images" min="1" id="exampleInputimages">
+                                </div>
+                                <input type="submit" class="btn btn-success" value="Add New Products">
+                            </form>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+            <!-- Form End -->
+
+{% endblock body %}

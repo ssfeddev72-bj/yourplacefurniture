@@ -1,0 +1,93 @@
+{% extends "partials/Nav-pannel.html" %}
+
+{% block body %}
+    <div class="container-fluid pt-4 px-4">
+                <div class="bg-light text-center rounded p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h6 class="mb-0"> <i class="fa-solid fa-pencil"></i> All Comments</h6>
+                        <!-- Alert Container -->
+                        {% if messages %}
+                            {% for message in messages %}
+                                <div id="alert-container" class="position-fixed top-10 end-0 p-3" style="z-index: 1050;">
+                                    <div id="myAlert" class="alert alert-success alert-dismissible fade show" role="alert">
+                                        <i class="fa-solid fa-check" style="color: #3b9d06;"></i> {{message}}
+                                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                    <div class="table-responsive">
+                        <form action="{% url 'delete_all_comment' %}" method="POST">
+                            {% csrf_token %}
+                        <table class="table text-start align-middle table-bordered table-hover mb-0 text-center">
+                            <thead>
+                                <tr class="text-dark">
+                                    <th scope="col"> <input type="checkbox" name="" id="select-all"> SN</th>
+                                    <th scope="col">Customer Name</th>
+                                    <th scope="col">E-mail Id</th>
+                                    <th scope="col">Messages</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                {% if getComments %}
+                                                                        
+
+                                {% for getCom in getComments %}
+                                <a href="">
+                                
+                                    
+                                    <tr>
+                                        <td> <input type="checkbox" name="selected_ids" value="{{getCom.id}}" id=""> {{forloop.counter}} </td>
+                                        <td> {{getCom.firstName}} {{getCom.lastName}} </td>
+                                        <td> {{getCom.emailAddress}} </td>
+                                        <td> {{getCom.Comments}}
+                                        <td>
+                                            <!-- <a class="btn btn-primary mb-4" href="{% url 'UpdateProductsPages' getCom.id %}"><i class="fa-solid fa-file"></i> Detail </a> -->
+
+                                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#staticBackdrop"><i class="fa-solid fa-trash"></i> Delete </button>
+                                        </td>
+                                    </tr>
+
+                                                <!-- Modal -->
+                                                <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h1 class="modal-title fs-5 alert alert-danger" id="staticBackdropLabel">Deleting This Product *</h1>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <p class="" style="color: #ff0000;" >** After Deleting this <strong>Comments</strong> you will not able to access it anymore***</p>
+                                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">No</button>
+                                                        <a class="btn btn-outline-danger" href="{% url 'deleteComment' getCom.id %}">Delete Anyway</a>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        
+                                                    </div>
+                                                    </div>
+                                                </div>
+                                                </div>
+
+                                </a>
+                                    {% endfor %}
+                                {% endif %}
+
+                                
+                            </tbody>
+                        </table>
+                         <br>
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete selected products?')">Delete Selected</button>
+                    </form>
+                    <script>
+                        document.getElementById("select-all").addEventListener("click", function(e) {
+                            const checkboxes = document.querySelectorAll('input[name="selected_ids"]');
+                            checkboxes.forEach(checkbox => checkbox.checked = e.target.checked);
+                        });
+                    </script>
+                    </div>
+                </div>
+            </div>
+{% endblock body %}

@@ -1,0 +1,175 @@
+{% extends 'partials/Nav-pannel.html' %}
+{% load static %}
+
+{% block body %}
+
+{% if user.is_authenticated %}
+            <!-- Sale & Revenue Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-line fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Today Sold</p>
+                                <h6 class="mb-0">QTY. {{tts}} </h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-bar fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Total Sold</p>
+                                <h6 class="mb-0"> QTY. {{total_sale | floatformat:"g"}} </h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-area fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Today Revenue</p>
+                                <h6 class="mb-0">NRs. {{today_revenue | floatformat:"g"}} </h6>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-sm-6 col-xl-3">
+                        <div class="bg-light rounded d-flex align-items-center justify-content-between p-4">
+                            <i class="fa fa-chart-pie fa-3x text-primary"></i>
+                            <div class="ms-3">
+                                <p class="mb-2">Total Revenue</p>
+                                <h6 class="mb-0">NRs. {{total_revenue | floatformat:"g" }} </h6>
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sale & Revenue End -->
+
+
+            <!-- Sales Chart Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light text-center rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0">Worldwide Sales</h6>
+                                <a href="">Show All</a>
+                            </div>
+                            <canvas id="worldwide-sales"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light text-center rounded p-4">
+                            <div class="d-flex align-items-center justify-content-between mb-4">
+                                <h6 class="mb-0">Salse & Revenue</h6>
+                                <a href="">Show All</a>
+                            </div>
+                            <canvas id="salse-revenue"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Sales Chart End -->
+
+
+            <!-- Recent Sales Start -->
+    {% if recent_order %}
+                                            
+
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light text-center rounded p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h6 class="mb-0">Recent Orders</h6>
+                        <a href="">Show All</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table text-start align-middle table-bordered table-hover mb-0 text-center">
+                            <thead>
+                                <tr class="text-dark">
+                                    <th scope="col"><input class="form-check-input" type="checkbox"></th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Customer</th>
+                                    <th scope="col">Address</th>
+                                    <th scope="col">Products</th>
+                                    <th scope="col">Images</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for RO in recent_order %}
+                                    <a href="">
+                                        <tr>
+                                            <td><input class="form-check-input" type="checkbox"></td>
+                                            <td> {{RO.order_date}} </td>
+                                            <td> {{RO.ordered_By}} </td>
+                                            <td> {{RO.address}} </td>
+                                            <td>
+                                                <img src=" {{RO.product_images.url}} " alt="Product Image Not Found" height="100" width="100">
+                                            </td>
+                                            <td>NRs. {{RO.total_price}} </td>
+                                            <td> {{RO.status}} </td>
+                                            <td><a class="btn btn-sm btn-primary" href="{% url 'order_view_detail' RO.id %}">Detail</a></td>
+                                        </tr>
+                                    </a>                                
+                                {% endfor %}    
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+    {% else %}
+            <h6 class="mb-0 mb-2"></h6>
+    {% endif %}
+            <!-- Recent Sales End -->
+
+
+
+
+            <!-- Recent Sales Start -->
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light text-center rounded p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h6 class="mb-0">Categorys</h6>
+                        <a href="{% url 'addCategory' %}"> <i class="fa fa-plus" style="color: #000000;" ></i> Add Category</a>
+                    </div>
+                    <div class="table-responsive">
+                        <table class="table text-start align-middle table-bordered table-hover mb-0">
+                            <thead>
+                                <tr class="text-dark">
+                                    <th scope="col"><input class="form-check-input" type="checkbox"></th>
+                                    <th scope="col">Category Title</th>
+                                    <th scope="col">Slug</th>
+                                    <th scope="col">Images</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for cat in categorys %}
+                                <tr>
+                                    
+
+                                        <td><input class="form-check-input" type="checkbox"></td>
+                                        <td> {{cat.category_title}} </td>
+                                        <td> {{cat.slug}} </td>
+                                        <td> <img src="{{cat.category_images.url}}" height="50" width="50" alt=""> </td>
+                                        <td><a class="btn btn-sm btn-primary" href="{% url 'updateCat' cat.id %}">Detail</a></td>
+                                        
+                                        
+                                    </tr>
+                                    {% endfor %}
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+            <!-- Recent Sales End -->
+            {% else %}
+            <h2>This Page Is Empty</h2>
+            {% endif %}
+{% endblock body %}
+    

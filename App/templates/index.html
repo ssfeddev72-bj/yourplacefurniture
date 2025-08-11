@@ -1,0 +1,142 @@
+{% extends 'partial/base.html' %}
+{% load static %}
+
+
+{% block title %}
+	Home
+{% endblock title %}
+	
+
+{% block content %}	
+	<!-- Start Hero Section -->
+		<div class="hero mb-4">
+			<div class="container">
+				<div class="row justify-content-between">
+					<div class="col-lg-5">
+						<div class="intro-excerpt" data-aos="fade-right" >
+							<h1>Uncompromising Quality,<span clsas="d-block"> Functional and Aesthetic</span></h1>
+							<p class="mb-4"> Every piece is thoughtfully designed and meticulously crafted in Nepal, reflecting our dedication to quality, craftsmanship, and style. </p>
+							<p><a href="" class="btn btn-secondary me-2">Shop Now</a><a href="{% url 'blog' %}" class="btn btn-white-outline">Explore</a></p>
+						</div>
+					</div>
+					<div class="col-lg-7">
+						<div class="hero-img-wrap">
+							<img src="{% static 'images/couch.png' %}" class="img-fluid">
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	<!-- End Hero Section -->
+
+	<!-- Start Category sections -->
+	<div class="popular-product py-5">
+		<div class="container" data-aos="fade-up" >
+			<div class="col-md-6">
+				<h2 class="section-title">Categorys</h2>
+			</div>
+			<div class="row">
+				
+				{% if category_show %}	
+					
+				{% for Cat in category_show %}
+					
+					<div class="col-12 col-md-6 col-lg-3 mb-4 mb-lg-0 py-2">
+						<div class="product-item-sm d-flex">
+							<div class="thumbnail">
+								<a href="{% url 'showcategory' Cat.slug %}">
+									<img src='{{Cat.category_images.url}}' alt="Image" class="img-fluid">
+								</a>
+							</div>
+							<div class="pt-4">
+								<a href="{% url 'showcategory' Cat.slug %}">
+									<h3> {{Cat.category_title}} </h3>
+									<p>View All </p>
+								</a>
+
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+				{% else %}
+					<h3>No Category Found</h3>
+				{% endif %}
+		</div>
+	</div>
+	<!-- End Category section -->
+	
+
+	<!-- Start Product Section -->
+	<div class="product-section">
+		<div class="container">
+			<div class="row">
+				
+				{% if Products  %}
+
+				{% for prod in Products  %}
+					
+				<!-- Start Column 2 -->
+				<div class="col-12 col-md-4 col-lg-3 mb-5 mb-md-0 py-5" data-aos="fade-up" >
+					<a class="product-item" href="{% url 'orderdetail' prod.slug %}">
+						<img src=" {{prod.product_images.url}} " style="height: 250px !important;" class="img-fluid product-thumbnail">
+						<h3 class="product-title"> {{prod.product_name }} </h3>
+						<strong class="product-price">NRs. {{prod.selling_price | floatformat:"g" }} </strong>
+
+						<span class="icon-cross">
+							<img src="{% static 'images/fast-delivery.png' %}" class="img-fluid">
+						</span>
+					</a>
+				</div> 
+				{% endfor %}
+				{% else %}
+					<h1>No Products Found</h1>
+
+				{% endif %}
+
+
+
+			</div>
+		</div>
+	</div>
+	<!-- End Product Section -->
+
+	<!-- Start Blog Section -->
+	<div class="blog-section">
+		<div class="container">
+			<div class="row mb-5">
+				<div class="col-md-6">
+					<h2 class="section-title">Recent Blog</h2>
+				</div>
+				<div class="col-md-6 text-start text-md-end">
+					<a href="{% url 'blog' %}" class="more">View All Posts</a>
+				</div>
+			</div>
+
+			<div class="row">
+				
+				
+				{% for blogs in show_blog %}
+					
+					<div class="col-12 col-sm-6 col-md-4 mb-4 mb-md-0 py-4" data-aos="fade-up" >
+						<div class="post-entry">
+							<a href="{% url 'showblog' blogs.id %}" class="post-thumbnail"><img src="{{blogs.blog_images.url}}" style="height: 350px !important ; width: 100%;" alt="Blog Image" class="img-fluid"></a>
+							<div class="post-content-entry">
+								<h3><a href="{% url 'showblog' blogs.id %}"> {{blogs.blog_title}} </a></h3>
+								<div class="meta">
+									<span><span>on <a href="{% url 'showblog' blogs.id %}"> {{blogs.post_at.date}} </a></span>
+								</div>
+							</div>
+						</div>
+					</div>
+				{% endfor %}
+				
+
+			</div>
+		</div>
+	</div>
+	<!-- End Blog Section -->	
+
+{% endblock content %}
+
+
+

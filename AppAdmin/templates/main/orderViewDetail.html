@@ -1,0 +1,86 @@
+{% extends 'partials/Nav-pannel.html' %}
+
+
+{% block body %}
+<div class="container-fluid pt-4 px-4">
+    <a href="{% url 'admin_orders' %}" class="btn btn-info"><i class="fa-solid fa-arrow-left"></i></a>
+</div>
+
+<div class="container-fluid pt-4 px-4">
+                <div class="row g-4">
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-auto p-4">
+                            <h6 class="mb-4">Product Details</h6>
+                            <div class="row">
+                                <div class="col-sm-6">
+                                    <h6 class="mb-4">ID: #{{detailOrder.id}} </h6>
+                                </div>
+                                <div class="col-sm-6">
+                                    <div class="mb-4">
+                                        <img src="{{detailOrder.product_images.url}}" height="200" width=200" alt="No images Found">
+                                    </div>
+                                </div>
+
+                            </div>
+                            <form action="{% url 'order_view_detail' detailOrder.id %}" method="POST" >
+                                {% csrf_token %}
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Product Name</label>
+                                    <input type="text" class="form-control" value="{{detailOrder.product_name}}" placeholder="Product Name" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Quantity</label>
+                                    <input type="number" class="form-control" value="{{detailOrder.quantity}}" placeholder="Quantity" min="1" id="exampleInputPassword1">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Status</label>
+                                    <select name="status" class="form-select form-select-sm mb-3" aria-label=".form-select-sm example">
+                                        <option selected> {{detailOrder.status}} </option>
+                                        <option value="Pending">Pending</option>
+                                        <option value="Completed">Completed</option>
+                                        <option value="Cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                                <div class="mb-3">
+                                    <label for="description" class="form-label">Descriptions</label>
+                                    <textarea class="form-control" placeholder="Descriptions" id="floatingTextarea" style="height: 150px;"> {{detailOrder.descriptions}} </textarea>
+                                </div>
+                                <input type="submit" class="btn btn-success" value="Save">
+                            </form>
+                        </div>
+                    </div>
+                    <div class="col-sm-12 col-xl-6">
+                        <div class="bg-light rounded h-auto p-4">
+                            <h6 class="mb-4">Customer Details</h6>
+                            <form>
+                                <div class="mb-3">
+                                    <label for="exampleInputEmail1" class="form-label">Custimer Name:</label>
+                                    <input type="text" class="form-control" value=" {{detailOrder.ordered_By}} " placeholder="Customer Name" id="exampleInputEmail1" aria-describedby="emailHelp">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Email:</label>
+                                    <input type="email" class="form-control" value=" {{detailOrder.emailAddress}} " placeholder="Email" id="exampleInputPassword1">
+                                </div>
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Phone Number:</label>
+                                    <input type="text" class="form-control" value=" {{detailOrder.phoneNumber}} "  placeholder="Phone Number" id="exampleInputPassword1">
+                                </div>
+                    
+                                <div class="mb-3">
+                                    <label for="exampleInputPassword1" class="form-label">Address:</label>
+                                    <textarea class="form-control" placeholder="Address.."
+                                    id="floatingTextarea" style="height: 150px;">{{detailOrder.country}}/{{detailOrder.state}}/{{detailOrder.address}} </textarea>
+                                </div>
+                               
+                                <input type="submit" class="btn btn-success"  value="Save" >
+                            </form>
+                        </div>
+                    </div>
+                    
+                    
+                </div>
+            </div>
+            <!-- Form End -->
+    
+{% endblock body %}
+    

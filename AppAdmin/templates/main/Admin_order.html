@@ -1,0 +1,126 @@
+{% extends 'partials/Nav-pannel.html' %}
+
+
+{% block body %}
+    
+
+
+            <div class="container-fluid pt-4 px-4">
+                <div class="bg-light text-center rounded p-4">
+                    <div class="d-flex align-items-center justify-content-between mb-4">
+                        <h6 class="mb-0">All Orders</h6>
+                        <!-- Alert Container -->
+                       
+                       {% if messages %}
+                        
+                        {% for message in messages %}
+                             <div id="alert-container" class="position-fixed top-10 end-0 p-3" style="z-index: 1050;">
+                        <div id="AlertMessages" class="alert alert-success alert-dismissible fade show" role="alert">
+                            ✅ {{message}}
+                            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                        </div>
+                        </div>
+                        {% endfor %}
+                            
+                       {% endif %}
+                        
+                    </div>
+                    <div class="table-responsive">
+                        <form action="{% url 'delete_customer_order' %}" method="POST" >
+                            {% csrf_token %}
+                        <table class="table text-start align-middle table-bordered table-hover mb-0 text-center">
+                            <thead>
+                                <tr class="text-dark">
+                                    <th scope="col"> <input type="checkbox" name="" id="select-all"> SN</th>
+                                    <th scope="col">Date</th>
+                                    <th scope="col">Customer</th>
+                                    <th scope="col">Address</th>
+                                    <th scope="col">Products</th>
+                                    <th scope="col">Images</th>
+                                    <th scope="col">Status</th>
+                                    <th scope="col">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                {% if VO %}
+                                                                        
+
+                                {% for viewOrders in VO %}
+                                <a href="">
+                                
+                                    
+                                    <tr>
+                                        <td> <input type="checkbox" name="selected_ids" value="{{viewOrders.id}}" id=""> {{forloop.counter}} </td>
+
+                                        <td> {{viewOrders.order_date}} </td>
+                                        <td> {{viewOrders.ordered_By}} </td>
+                                        <td> {{viewOrders.address}} </td>
+                                        <td> {{viewOrders.product_name}} </td>
+                                        <td>
+                                            <img src=" {{viewOrders.product_images.url}} " alt="Product Image Not Found" height="100" width="100">
+                                        </td>
+                                        <td> {{viewOrders.status}} </td>
+                                        <td>
+                                            <!-- <a class="btn btn-sm btn-primary mb-4" href="{% url 'order_view_detail' viewOrders.id %}"><i class="fa-solid fa-file"></i> Detail</a> -->
+                                            <a class="btn btn-primary mb-4" href="{% url 'order_view_detail' viewOrders.id %}"><i class="fa-solid fa-file"></i> Detail </a>
+
+                                            <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#staticBackdrop"><i class="fa-solid fa-trash"></i> Delete </button>
+                                        </td>
+                                    </tr>
+
+                                                <!-- Modal -->
+                                                <div class="modal fade" id="staticBackdrop" data-bs-backdrop="static" data-bs-keyboard="false" tabindex="-1" aria-labelledby="staticBackdropLabel" aria-hidden="true">
+                                                <div class="modal-dialog">
+                                                    <div class="modal-content">
+                                                    <div class="modal-header">
+                                                        <h1 class="modal-title fs-5 alert alert-danger" id="staticBackdropLabel">Deleting This Product *</h1>
+                                                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                    </div>
+                                                    <div class="modal-body">
+                                                        <p class="" style="color: #ff0000;" >** After Deleting this product you will not able to access it anymore***</p>
+                                                        <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">No</button>
+                                                        <!-- <button type="button" class="btn btn-primary">Understood</button> -->
+                                                        <a class="btn btn-outline-danger" href="{% url 'deleteOrders' viewOrders.id %}">Delete Anyway</a>
+                                                    </div>
+                                                    <div class="modal-footer">
+                                                        
+                                                    </div>
+                                                    </div>
+                                                </div>
+                                                </div>
+
+                                </a>
+                                    {% endfor %}
+                                    {% else %}
+                                    <h6 class="mb-0 mb-2">There Is No Any Order Is made!!</h6>
+                                {% endif %}
+
+                                
+                            </tbody>
+                        </table>
+                        <br>
+                        <button type="submit" class="btn btn-danger" onclick="return confirm('Delete selected products?')">Delete Selected</button>
+                    </form>
+                    <script>
+                        document.getElementById("select-all").addEventListener("click", function(e) {
+                            const checkboxes = document.querySelectorAll('input[name="selected_ids"]');
+                            checkboxes.forEach(checkbox => checkbox.checked = e.target.checked);
+                        });
+                    </script>
+
+                    </div>
+                </div>
+            </div>
+            <!-- Recent -->
+
+        <script>
+        // Auto close after 5 seconds
+            setTimeout(function () {
+            const alert = bootstrap.Alert.getOrCreateInstance(document.getElementById('AlertMessages'));
+            alert.close();
+            }, 500);
+    </script>
+
+{% endblock body %}
+    
